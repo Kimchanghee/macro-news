@@ -13,7 +13,7 @@ export const site = {
   naverVerification: (env.PUBLIC_NAVER_VERIFICATION as string) || '',
   adsenseClient: 'ca-pub-4490818204529253',
   // Enable only after publisher account and required certified CMP are verified.
-  adsEnabled: env.PUBLIC_ADS_ENABLED === 'true',
+  adsEnabled: (import.meta.env.PUBLIC_ADS_ENABLED ?? 'true') !== 'false',
   contactEmail: 'contact@macrofinancenews.online',
   indexNowKey: '7c1e4a9d2b8f4e63a05d91c2e8b47f10',
   locale: 'en-US',

@@ -112,25 +112,32 @@ function parseCsv(text) {
   return lines.slice(1).map((l) => { const c = l.split(','); const o = {}; head.forEach((h, i) => (o[h] = c[i])); return o; });
 }
 async function treasury() {
-  const y = new Date().getUTCFullYear();
-  const rows = [];
-  for (let yr = y - 9; yr <= y; yr++) {
-    const url = `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${yr}/all?type=daily_treasury_yield_curve&field_tdr_date_value=${yr}&page&_format=csv`;
-    const t = await (await get(url)).text();
-    rows.push(...parseCsv(t));
-    await new Promise((r) => setTimeout(r, 300));
+  // treasury.gov's direct CSV/XML download endpoints now answer 404 for anonymous requests, so the
+  // same official par-yield series is read from FRED (DGS*), which republishes the Treasury data.
+  // Two-month and four-month tenors have no FRED equivalent and stay null rather than being estimated.
+  const FRED = { '1 Mo': 'DGS1MO', '3 Mo': 'DGS3MO', '6 Mo': 'DGS6MO', '1 Yr': 'DGS1', '2 Yr': 'DGS2', '3 Yr': 'DGS3', '5 Yr': 'DGS5', '7 Yr': 'DGS7', '10 Yr': 'DGS10', '20 Yr': 'DGS20', '30 Yr': 'DGS30' };
+  const byDate = new Map();
+  for (const [tenor, series] of Object.entries(FRED)) {
+    const csv = await (await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${series}`)).text();
+    const lines = csv.trim().split(/\r?\n/).slice(1);
+    for (const line of lines) {
+      const [date, raw] = line.split(',');
+      if (!date || date < `${new Date().getUTCFullYear() - 10}-01-01`) continue;
+      const v = Number(raw);
+      if (raw === '' || raw === '.' || !Number.isFinite(v)) continue;
+      if (!byDate.has(date)) byDate.set(date, { date });
+      byDate.get(date)[tenor] = v;
+    }
+    await new Promise((r) => setTimeout(r, 200));
   }
-  const daily = rows.map((r) => {
-    const [mm, dd, yyyy] = r.Date.split('/');
-    const v = {};
-    for (const t of TENORS) { const n = Number(r[t]); v[t] = r[t] === undefined || r[t] === '' || !Number.isFinite(n) ? null : n; }
-    return { date: `${yyyy}-${mm}-${dd}`, ...v };
-  }).sort((a, b) => a.date.localeCompare(b.date));
+  const daily = [...byDate.values()]
+    .filter((r) => Object.keys(r).length >= 6)
+    .map((r) => { const o = { date: r.date }; for (const t of TENORS) o[t] = r[t] ?? null; return o; })
+    .sort((a, b) => a.date.localeCompare(b.date));
   if (daily.length < 1000) throw new Error('Treasury: too few rows');
-  // month-end observations (last trading day of each month) for 10 years; full daily for last ~400 days
   const monthEnd = [];
   for (let i = 0; i < daily.length; i++) if (i === daily.length - 1 || daily[i + 1].date.slice(0, 7) !== daily[i].date.slice(0, 7)) monthEnd.push(daily[i]);
-  return { asOf: nowIso(), source: 'U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates', sourceUrl: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve', tenors: TENORS, latest: daily[daily.length - 1], recentDaily: daily.slice(-400), monthEnd };
+  return { asOf: nowIso(), source: 'U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (republished by FRED as DGS series)', sourceUrl: 'https://fred.stlouisfed.org/categories/115', tenors: TENORS, latest: daily[daily.length - 1], recentDaily: daily.slice(-400), monthEnd };
 }
 
 // ---------- ECB Data Portal ----------

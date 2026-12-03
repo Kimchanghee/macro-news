@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-07T02:17:15.204Z",
+ "asOf": "2026-12-03T14:23:28.178Z",
  "source": "Eurostat HICP (prc_hicp_minr) and European Central Bank Data Portal (key rates)",
  "sourceUrl": "https://data.ecb.europa.eu/",
  "hicp": {
@@ -7,7 +7,7 @@
   "key": "prc_hicp_minr / EA / RCH_A / TOTAL",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en",
   "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EA&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2017-01",
-  "updated": "2026-11-04T11:00:00+0100",
+  "updated": "2026-12-01T11:00:00+0100",
   "observations": [
    {
     "date": "2017-01",
@@ -480,6 +480,10 @@
    {
     "date": "2026-10",
     "value": 4
+   },
+   {
+    "date": "2026-11",
+    "value": 3.7
    }
   ]
  },
@@ -488,7 +492,7 @@
   "key": "prc_hicp_minr / EA / RCH_A / TOT_X_NRG_FOOD",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en",
   "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EA&unit=RCH_A&coicop18=TOT_X_NRG_FOOD&sinceTimePeriod=2017-01",
-  "updated": "2026-11-04T11:00:00+0100",
+  "updated": "2026-12-01T11:00:00+0100",
   "observations": [
    {
     "date": "2017-01",
@@ -960,7 +964,11 @@
    },
    {
     "date": "2026-10",
-    "value": 2.5
+    "value": 2.6
+   },
+   {
+    "date": "2026-11",
+    "value": 2.4
    }
   ]
  },
