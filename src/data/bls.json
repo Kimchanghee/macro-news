@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-03T22:17:33.504Z",
+ "asOf": "2026-12-04T22:20:46.487Z",
  "source": "U.S. Bureau of Labor Statistics, Public Data API v1",
  "sourceUrl": "https://www.bls.gov/developers/",
  "series": {
@@ -2950,6 +2950,11 @@
      "date": "2026-10",
      "value": 4.1,
      "preliminary": false
+    },
+    {
+     "date": "2026-11",
+     "value": 4,
+     "preliminary": false
     }
    ]
   },
@@ -3538,12 +3543,17 @@
     },
     {
      "date": "2026-09",
-     "value": 159128,
-     "preliminary": true
+     "value": 159071,
+     "preliminary": false
     },
     {
      "date": "2026-10",
-     "value": 159293,
+     "value": 159215,
+     "preliminary": true
+    },
+    {
+     "date": "2026-11",
+     "value": 159209,
      "preliminary": true
     }
    ]
@@ -4133,12 +4143,17 @@
     },
     {
      "date": "2026-09",
-     "value": 37.86,
-     "preliminary": true
+     "value": 37.88,
+     "preliminary": false
     },
     {
      "date": "2026-10",
-     "value": 38,
+     "value": 38.02,
+     "preliminary": true
+    },
+    {
+     "date": "2026-11",
+     "value": 38.1,
      "preliminary": true
     }
    ]
