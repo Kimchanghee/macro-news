@@ -6,6 +6,10 @@ import { indicators } from '../lib/indicators';
 import { weekStart, addDays, longDate, shortMonth, fitText } from '../lib/calc.mjs';
 import { todayET, nowET, eventLink } from '../lib/dates';
 import { getCollection } from 'astro:content';
+import { readingsFor, euroReadings, show, showChange, lastEvent, nextEvent, reflects, kst, TRACKED, treasuryMove, dueTag, etStamp, isPast } from '../lib/releases';
+import bls from '../data/bls.json';
+import treasury from '../data/treasury.json';
+import ecb from '../data/ecb.json';
 
 const today = todayET();
 const mon = weekStart(today);
@@ -26,13 +30,30 @@ const nfp = indicators.find((i) => i.slug === 'nonfarm-payrolls')!;
 const tsy = indicators.find((i) => i.slug === 'treasury-yield-curve')!;
 const guides = (await getCollection('guides')).filter((g) => g.data.status === 'published').sort((a, b) => +b.data.updated - +a.data.updated);
 
-const answer = `The next scheduled release on this desk is ${next ? `${next.title} (${next.agency}) on ${longDate(next.date)} at ${next.timeET} ET` : 'not yet on the published calendar'}. Latest prints: U.S. CPI ${cpi.headline}% y/y (${shortMonth(cpi.latestPeriod)}), unemployment ${ur.headline}% and payrolls ${nfp.headline}k (${shortMonth(ur.latestPeriod)}), 10-year Treasury ${tsy.headline}% (${longDate(tsy.latestPeriod)}).`;
+const answer = `The next scheduled release on this desk is ${next ? `${next.title} (${next.agency}) on ${longDate(next.date)} at ${next.timeET} ET (${kst(next.date, next.timeET).label})` : 'not yet on the published calendar'}. Latest prints: U.S. CPI ${cpi.headline}${cpi.headlineUnit} (${shortMonth(cpi.latestPeriod)}), unemployment ${ur.headline}% and payrolls ${nfp.headline}k (${shortMonth(ur.latestPeriod)}), 10-year Treasury ${tsy.headline}% (${longDate(tsy.latestPeriod)}).`;
 const title = 'Macro Release Desk: U.S. and Euro Area Economic Calendar';
 const description = fitText('This week’s U.S. and euro-area economic releases with times, plus the latest official CPI, jobs, wages, Treasury yield and ECB rate prints.', ['Sourced and dated.', 'Updated daily.']);
 const ld = [{
   '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${site.url}/#home`, url: `${site.url}/`, name: title, description,
   isPartOf: { '@id': `${site.url}/#website` }, about: 'Scheduled economic data releases and official macroeconomic statistics', dateModified: calendar.asOf,
 }];
+// Before/after table: one row per figure, grouped by release.
+const groups = TRACKED.map((t) => ({ ...t, rows: readingsFor(t.title), last: lastEvent(t.title), next: nextEvent(t.title) }));
+const euro = euroReadings();
+// What changed today (ET): releases today, prints that arrived today, Treasury day-over-day, guides dated today.
+const todays = (calendar.events as any[]).filter((e) => e.date === today).sort((a, b) => a.timeET.localeCompare(b.timeET));
+const newPrints = groups.filter((g) => g.last && g.last.date === today && reflects(g.last as any));
+const tm = treasuryMove();
+const newGuides = guides.filter((g) => g.data.updated.toISOString().slice(0, 10) === today || g.data.datePublished.toISOString().slice(0, 10) === today);
+const refreshed = [['BLS', (bls as any).asOf], ['Treasury', (treasury as any).asOf], ['Eurostat/ECB', (ecb as any).asOf], ['Calendar', calendar.asOf]] as [string, string][];
+const evLine = (e: any) => {
+  const rs = readingsFor(e.title);
+  if (!rs.length) return null;
+  const r = rs.find((x) => x.label.includes('12-month') && x.actual != null) ?? rs[0];
+  if (isPast(e) && reflects(e)) return `${r.label}: ${show(r.actual, r.d, r.unit)} (${r.period}), prior ${show(r.prior, r.d, r.unit)}`;
+  if (!isPast(e)) return `Last: ${r.label} ${show(r.actual, r.d, r.unit)} (${r.period})`;
+  return null;
+};
 const edition = `Edition of ${longDate(today)} · calendar retrieved ${longDate(calendar.asOf)}`;
 ---
 <Base title={title} description={description} path="/" jsonld={ld} edition={edition}>
@@ -41,8 +62,35 @@ const edition = `Edition of ${longDate(today)} · calendar retrieved ${longDate(
       <div class="kicker">Briefing book · week of {longDate(mon)}</div>
       <h1>What economic data is released this week?</h1>
       <p class="lede" id="answer">{answer}</p>
-      <p class="meta">Times are U.S. Eastern. Calendar from the <a href="https://www.bls.gov/schedule/news_release/">BLS release schedule</a> and the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve FOMC calendar</a>, retrieved {longDate(calendar.asOf)}.</p>
+      <p class="meta">Times are U.S. Eastern with Korea Standard Time (KST). Calendar from the <a href="https://www.bls.gov/schedule/news_release/">BLS release schedule</a> and the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve FOMC calendar</a>, retrieved {longDate(calendar.asOf)}.</p>
     </header>
+
+    <section class="today-box" aria-labelledby="today-h">
+      <h2 id="today-h">What changed today <span>{longDate(today)}, U.S. Eastern</span></h2>
+      <ul>
+        {todays.map((e) => <li><strong>{isPast(e) ? 'Released' : 'Due'} {e.timeET} ET ({kst(e.date, e.timeET).label}):</strong> {eventLink(e.title) ? <a href={eventLink(e.title)}>{e.title}</a> : e.title}{e.label ? ` (meeting ${e.label})` : ''}{evLine(e) ? ` — ${evLine(e)}` : ''}</li>)}
+        {newPrints.map((g) => <li><strong>New {g.short} figures on file:</strong> {g.rows.map((r) => `${r.label} ${show(r.actual, r.d, r.unit)} (prior ${show(r.prior, r.d, r.unit)})`).join('; ')}. <a href={g.page}>Details</a></li>)}
+        {tm && <li><strong>Treasury par yields, {longDate(tm.date)}:</strong> {tm.tenors.map((t) => `${t.k.replace(' Yr', '-year')} ${t.v.toFixed(2)}% (${t.v - t.prev === 0 ? 'unchanged' : `${(t.v - t.prev > 0 ? '+' : '−')}${Math.abs(t.v - t.prev).toFixed(2)} pt`} vs ${longDate(tm.prevDate)})`).join(', ')}. <a href="/indicators/treasury-yield-curve/">Yield curve</a></li>}
+        {newGuides.slice(0, 3).map((g) => <li><strong>New guide:</strong> <a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+        {todays.length === 0 && newPrints.length === 0 && newGuides.length === 0 && <li>No scheduled release and no new official print today.</li>}
+      </ul>
+      <p class="meta">Last data refresh: {refreshed.map(([k, v]) => `${k} ${etStamp(v)}`).join(' · ')}. Figures are the agencies’ published values; no forecasts or consensus estimates are shown.</p>
+    </section>
+
+    <section class="mine" id="my-indicators" aria-labelledby="mine-h" hidden>
+      <div class="sec"><span class="sec-n">★</span><h2 id="mine-h">My indicators</h2><p>Indicators you pinned with the Watch button. Saved in this browser only.</p></div>
+      <ul class="mine-list">
+        {indicators.map((i) => (
+          <li data-slug={i.slug} hidden>
+            <a href={`/indicators/${i.slug}/`}>{i.name}</a>
+            <span class="mine-v"><span class="big">{i.headline}</span><span class="unit">{i.headlineUnit}</span></span>
+            <span class="sub">{i.latestLabel} · {i.priorLabel}</span>
+            <span class="sub">Next: {i.nextRelease ? `${longDate(i.nextRelease.date)}, ${i.nextRelease.timeET} ET (${kst(i.nextRelease.date, i.nextRelease.timeET).label})` : i.slug === 'treasury-yield-curve' ? 'each business day' : 'see agency calendar'}</span>
+            <button type="button" class="watch sm" data-watch={i.slug} aria-pressed="true">Remove</button>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <section aria-labelledby="board-h">
       <div class="sec"><span class="sec-n">I.</span><h2 id="board-h">Release board</h2><p>Scheduled U.S. statistical releases and FOMC decisions, Monday to Friday. Today is marked.</p></div>
@@ -51,12 +99,12 @@ const edition = `Edition of ${longDate(today)} · calendar retrieved ${longDate(
           <p class="board-label">{wi === 0 ? 'This week' : 'Next week'} <span>{longDate(w.start)} – {longDate(addDays(w.start, 4))}</span></p>
           <div class="board" role="list">
             {w.days.map((d, i) => (
-              <div role="listitem" class:list={['day', { 'is-today': d.date === today, 'is-past': d.date < today }]}>
-                <div class="day-h"><span>{dow[i]} {d.date.slice(8)}</span>{d.date === today && <span>Today</span>}</div>
+              <div role="listitem" data-day={d.date} class:list={['day', { 'is-today': d.date === today, 'is-past': d.date < today }]}>
+                <div class="day-h"><span>{dow[i]} {d.date.slice(8)}</span><span class="day-tag">{d.date === today ? 'Today' : ''}</span></div>
                 {d.events.length ? (
                   <ul>
                     {d.events.map((e) => (
-                      <li class:list={['ev', { minor: !e.major }]}><time datetime={`${e.date}T${e.timeET}`}>{e.timeET} ET</time>{eventLink(e.title) ? <a href={eventLink(e.title)}>{e.title}</a> : e.title}<span class="ag"> · {e.agency}</span></li>
+                      <li class:list={['ev', { minor: !e.major }]}><time datetime={`${e.date}T${e.timeET}`}>{e.timeET} ET <span class="kst">· {kst(e.date, e.timeET).label}</span></time>{eventLink(e.title) ? <a href={eventLink(e.title)}>{e.title}</a> : e.title}<span class="ag"> · {e.agency}</span>{evLine(e) && <span class="ev-read">{evLine(e)}</span>}</li>
                     ))}
                   </ul>
                 ) : <p class="day-empty">No tracked release</p>}
@@ -65,22 +113,52 @@ const edition = `Edition of ${longDate(today)} · calendar retrieved ${longDate(
           </div>
         </>
       ))}
-      <p class="meta" style="margin-top:.7rem"><a href="/calendar/">Full 90-day release calendar →</a></p>
+      <p class="meta" style="margin-top:.7rem"><a href="/calendar/">Full 90-day release calendar →</a> · Add to your calendar: <a href="/ics/all-major.ics">all major releases (.ics)</a>, <a href="/ics/cpi.ics">CPI</a>, <a href="/ics/jobs-report.ics">jobs report</a>, <a href="/ics/fomc.ics">FOMC</a></p>
+    </section>
+
+    <section aria-labelledby="ba-h">
+      <div class="sec"><span class="sec-n">II.</span><h2 id="ba-h">Before and after each release</h2><p>Prior value, latest actual and the change, as published by the agency. Prior is the previous month’s value as currently published, so it can differ from its first release after revisions. No consensus forecasts are shown.</p></div>
+      <div class="tbl-wrap">
+        <table class="ledger stack ba">
+          <thead><tr><th scope="col">Figure</th><th scope="col" class="r">Prior</th><th scope="col" class="r">Latest</th><th scope="col" class="r">Change</th><th scope="col">Next release</th></tr></thead>
+          <tbody>
+            {groups.map((g) => g.rows.map((r, k) => (
+              <tr class:list={[{ 'due-soon': g.next && dueTag(g.next.date), 'grp-start': k === 0 }]}>
+                <th scope="row"><a href={`/indicators/${r.indicator}/`}>{r.label}</a><span class="sub">{g.short}{g.last ? ` · last released ${longDate(g.last.date)}` : ''}</span></th>
+                <td data-l="Prior" class="r">{show(r.prior, r.d, r.unit)}<span class="sub">{r.priorPeriod}</span></td>
+                <td data-l="Latest" class="r"><strong>{show(r.actual, r.d, r.unit)}</strong><span class="sub">{r.period}</span></td>
+                <td data-l="Change" class="r">{showChange(r)}</td>
+                <td data-l="Next" class="span">{g.next ? <><a href={g.cal}>{longDate(g.next.date)}</a>{`, ${g.next.timeET} ET · ${kst(g.next.date, g.next.timeET).label}`}{dueTag(g.next.date) && <span class="due">{dueTag(g.next.date)}</span>}</> : <a href={g.cal}>Not yet on the BLS schedule</a>}</td>
+              </tr>
+            )))}
+            {euro.map((r) => (
+              <tr class="grp-start">
+                <th scope="row"><a href={`/indicators/${r.indicator}/`}>{r.label}</a><span class="sub">Eurostat</span></th>
+                <td data-l="Prior" class="r">{show(r.prior, r.d, r.unit)}<span class="sub">{r.priorPeriod}</span></td>
+                <td data-l="Latest" class="r"><strong>{show(r.actual, r.d, r.unit)}</strong><span class="sub">{r.period}</span></td>
+                <td data-l="Change" class="r">{showChange(r)}</td>
+                <td data-l="Next" class="span">Eurostat release calendar (not tracked here)</td>
+              </tr>
+            ))}
+          </tbody>
+          <caption>Computed from BLS series CUSR0000SA0, CUUR0000SA0, CUSR0000SA0L1E, CUUR0000SA0L1E, CES0000000001, LNS14000000, CES0500000003 and Eurostat HICP. “n/a” means the agency series has no value for that comparison (for example, no October 2025 CPI index). KST = Korea Standard Time.</caption>
+        </table>
+      </div>
     </section>
 
     <section aria-labelledby="prints-h">
-      <div class="sec"><span class="sec-n">II.</span><h2 id="prints-h">Latest prints</h2><p>The most recent official value for each indicator, the comparison that matters, and when the next figure is due.</p></div>
+      <div class="sec"><span class="sec-n">III.</span><h2 id="prints-h">Latest prints</h2><p>The most recent official value for each indicator, the comparison that matters, and when the next figure is due. Use Watch to pin an indicator to the top of this page.</p></div>
       <div class="tbl-wrap">
         <table class="ledger stack">
           <thead><tr><th scope="col">Indicator</th><th scope="col" class="r">Latest</th><th scope="col">Period</th><th scope="col">Comparison</th><th scope="col">Next release</th></tr></thead>
           <tbody>
             {indicators.map((i) => (
               <tr>
-                <th scope="row"><a href={`/indicators/${i.slug}/`}>{i.name}</a><span class="sub">{i.agency}</span></th>
+                <th scope="row"><a href={`/indicators/${i.slug}/`}>{i.name}</a><span class="sub">{i.agency}</span><button type="button" class="watch sm" data-watch={i.slug} aria-pressed="false">Watch</button></th>
                 <td class="r"><span class="big">{i.headline}</span><span class="unit">{i.headlineUnit}</span></td>
                 <td data-l="Period">{i.latestLabel}{i.preliminary ? ' (prelim.)' : ''}</td>
                 <td data-l="vs" class="span">{i.priorLabel}; {i.changeLabel}</td>
-                <td data-l="Next" class="span">{i.nextRelease ? `${longDate(i.nextRelease.date)}, ${i.nextRelease.timeET} ET` : i.slug === 'treasury-yield-curve' ? 'Each business day' : 'See agency calendar'}</td>
+                <td data-l="Next" class="span">{i.nextRelease ? `${longDate(i.nextRelease.date)}, ${i.nextRelease.timeET} ET (${kst(i.nextRelease.date, i.nextRelease.timeET).label})` : i.slug === 'treasury-yield-curve' ? 'Each business day' : 'See agency calendar'}</td>
               </tr>
             ))}
           </tbody>
@@ -90,7 +168,7 @@ const edition = `Edition of ${longDate(today)} · calendar retrieved ${longDate(
     </section>
 
     <section aria-labelledby="briefs-h">
-      <div class="sec"><span class="sec-n">III.</span><h2 id="briefs-h">Desk notes</h2><p>One computed observation per indicator, written from the numbers above.</p></div>
+      <div class="sec"><span class="sec-n">IV.</span><h2 id="briefs-h">Desk notes</h2><p>One computed observation per indicator, written from the numbers above.</p></div>
       <ol class="notes">
         {indicators.map((i) => <li><a href={`/indicators/${i.slug}/`}><strong>{i.name}.</strong></a> {i.insights[0]}</li>)}
       </ol>
@@ -98,7 +176,7 @@ const edition = `Edition of ${longDate(today)} · calendar retrieved ${longDate(
 
 
     <section aria-labelledby="guides-h">
-      <div class="sec"><span class="sec-n">IV.</span><h2 id="guides-h">Reading the releases</h2><p>Guides that explain what each statistic measures and how to read a release, sourced to the agencies.</p></div>
+      <div class="sec"><span class="sec-n">V.</span><h2 id="guides-h">Reading the releases</h2><p>Guides that explain what each statistic measures and how to read a release, sourced to the agencies.</p></div>
       <ul class="toc-list">
         {guides.slice(0, 6).map((g) => (
           <li><span class="d">{longDate(g.data.updated.toISOString())}</span><div><a href={`/guides/${g.id}/`}>{g.data.title}</a><p>{g.data.answer}</p></div></li>

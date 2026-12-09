@@ -66,7 +66,61 @@ export function chart(points, o) {
     body += `<circle cx="${X(pts.length - 1).toFixed(1)}" cy="${Y(last.y).toFixed(1)}" r="3.5" class="c-dot"/>`;
   }
   const last = pts[pts.length - 1];
-  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-labelledby="ct-${o.id} cd-${o.id}" preserveAspectRatio="xMidYMid meet"><title id="ct-${o.id}">${esc(o.title)}</title><desc id="cd-${o.id}">${esc(o.desc)} Latest: ${esc(last.x)} ${esc(last.y.toFixed(d))}${esc(o.unit ?? '')}.</desc><line x1="${pad.l}" x2="${W - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" class="c-axis"/>${g}${body}</svg>`;
+  let hits = '';
+  if (o.hover) {
+    const lab = (x) => (/^\d{4}-\d{2}$/.test(x) ? shortYM(x) : /^\d{4}-\d{2}-\d{2}$/.test(x) ? shortYMD(x) : x);
+    pts.forEach((p, i) => {
+      const x0 = i === 0 ? pad.l : (X(i - 1) + X(i)) / 2, x1 = i === pts.length - 1 ? W - pad.r : (X(i) + X(i + 1)) / 2;
+      hits += `<rect x="${x0.toFixed(1)}" y="${pad.t}" width="${Math.max(0.5, x1 - x0).toFixed(1)}" height="${ih}" class="c-hit" data-v="${esc(`${lab(p.x)}: ${p.y.toFixed(d)}${(o.unit ?? '').trim() === '%' ? '%' : o.unit ?? ''}`)}" data-cx="${X(i).toFixed(1)}" data-cy="${Y(p.y).toFixed(1)}"/>`;
+    });
+    hits += `<circle r="4" class="c-cursor" cx="-10" cy="-10"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-labelledby="ct-${o.id} cd-${o.id}" preserveAspectRatio="xMidYMid meet"><title id="ct-${o.id}">${esc(o.title)}</title><desc id="cd-${o.id}">${esc(o.desc)} Latest: ${esc(last.x)} ${esc(last.y.toFixed(d))}${esc(o.unit ?? '')}.</desc><line x1="${pad.l}" x2="${W - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" class="c-axis"/>${g}${body}${hits}</svg>`;
+}
+
+const MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const shortYM = (x) => `${MON3[+x.slice(5, 7) - 1]} ${x.slice(0, 4)}`;
+const shortYMD = (x) => `${MON3[+x.slice(5, 7) - 1]} ${+x.slice(8, 10)}, ${x.slice(0, 4)}`;
+
+/** Cut a points series to the last `months` months. Daily step series carry the value in effect at the cutoff. */
+export function windowPoints(points, months, step = false) {
+  if (!points.length) return points;
+  const lastX = points[points.length - 1].x;
+  if (/^\d{4}-\d{2}$/.test(lastX)) {
+    const [y, m] = lastX.split('-').map(Number); const t = y * 12 + (m - 1) - months;
+    const cut = `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`;
+    return points.filter((p) => p.x >= cut);
+  }
+  const d = new Date(lastX.slice(0, 10) + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - months);
+  const cut = d.toISOString().slice(0, 10);
+  const inside = points.filter((p) => p.x >= cut);
+  const before = points.filter((p) => p.x < cut).pop();
+  return step && before ? [{ x: cut, y: before.y }, ...inside] : inside;
+}
+
+/**
+ * History chart with 1Y / 5Y / Max range buttons and a hover/tap readout. Each range is a separate build-time SVG;
+ * the page script only toggles which one is visible.
+ */
+export function rangeChart(points, o) {
+  const step = o.kind === 'step';
+  const all = points.filter((p) => p.y != null && Number.isFinite(p.y));
+  const ranges = [];
+  for (const [key, label, months] of [['1y', '1Y', 12], ['5y', '5Y', 60]]) {
+    const w = windowPoints(all, months, step);
+    if (w.length >= 2 && w.length < all.length) ranges.push({ key, label, pts: w });
+  }
+  ranges.push({ key: 'max', label: 'Max', pts: all });
+  const def = (ranges.find((r) => r.key === (o.defaultRange ?? '5y')) ?? ranges[ranges.length - 1]).key;
+  const fmtX = (x) => (/^\d{4}-\d{2}$/.test(x) ? shortYM(x) : shortYMD(x));
+  let html = `<div class="rc" data-rc="${esc(o.id)}"><div class="rc-bar" role="group" aria-label="Chart range">`;
+  for (const r of ranges) html += `<button type="button" class="rc-btn" data-r="${r.key}" aria-pressed="${r.key === def}">${r.label}</button>`;
+  html += `<span class="rc-read" aria-live="polite">Hover or tap the chart for values</span></div>`;
+  for (const r of ranges) {
+    const desc = `${o.desc} Range shown: ${fmtX(r.pts[0].x)} to ${fmtX(r.pts[r.pts.length - 1].x)}.`;
+    html += `<div class="rc-pane" data-r="${r.key}"${r.key === def ? '' : ' hidden'}>${chart(r.pts, { ...o, id: `${o.id}-${r.key}`, desc, hover: true, ...(r.key === '1y' ? { xLabel: (x) => `${MON3[+x.slice(5, 7) - 1]} \u2019${x.slice(2, 4)}` } : {}) })}</div>`;
+  }
+  return html + '</div>';
 }
 
 /** Yield-curve shape chart: categorical x (tenors). */

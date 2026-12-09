@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import site from '../../site.config';
 import { indicators, bySlug, spreadHistory } from '../../lib/indicators';
-import { chart, curveChart } from '../../lib/chart.mjs';
+import { chart, curveChart, rangeChart } from '../../lib/chart.mjs';
+import { kst } from '../../lib/releases';
+import { indicatorGuides, releasePage } from '../../lib/links';
 import { longDate, fitText } from '../../lib/calc.mjs';
 import { getCollection } from 'astro:content';
 
@@ -15,10 +17,13 @@ const gTitle = (id: string) => guides.find((g) => g.id === id)?.data.title;
 const c = ind.chart;
 const svg = c.kind === 'curve'
   ? curveChart(c.curve!.series, { id: ind.slug, labels: c.curve!.labels, title: c.title, desc: c.desc })
-  : chart(c.points!, { id: ind.slug, kind: c.kind, unit: c.unit, decimals: c.decimals, title: c.title, desc: c.desc, ref: c.ref, refLabel: c.refLabel } as any);
+  : rangeChart(c.points!, { id: ind.slug, kind: c.kind, unit: c.unit, decimals: c.decimals, title: c.title, desc: c.desc, ref: c.ref, refLabel: c.refLabel } as any);
 const spreadSvg = ind.slug === 'treasury-yield-curve'
-  ? chart(spreadHistory(), { id: 'spread', kind: 'line', unit: ' pt', decimals: 2, zero: true, title: '10-year minus 2-year Treasury spread, month-end', desc: 'Month-end 10-year minus 2-year par yield spread in percentage points.' } as any)
+  ? rangeChart(spreadHistory(), { id: 'spread', kind: 'line', unit: ' pt', decimals: 2, zero: true, title: '10-year minus 2-year Treasury spread, month-end', desc: 'Month-end 10-year minus 2-year par yield spread in percentage points.' } as any)
   : null;
+const rp = releasePage(ind.slug);
+const nextK = ind.nextRelease ? kst(ind.nextRelease.date, ind.nextRelease.timeET) : null;
+const moreGuides = indicatorGuides(ind.slug, guides as any, ind.guides, 5);
 const ageDays = Math.floor((Date.now() - Date.parse(ind.asOf)) / 86400000);
 const description = fitText(`Latest ${ind.name.replace(/^U\.S\. /, '')} print: ${ind.headline}${ind.headlineUnit.startsWith('%') ? '' : ' '}${ind.headlineUnit} for ${ind.latestLabel}, from the ${ind.agency}.`, ['With a history chart, recent observations, definition and release timing.', 'Every figure is sourced and dated.', 'Official links included.', 'Updated after each release.', 'No forecasts.', 'Free.', 'Daily.']);
 const path = `/indicators/${ind.slug}/`;
@@ -44,7 +49,8 @@ if (ind.slug === 'euro-area-inflation' || ind.slug === 'ecb-interest-rates') ld[
         <div>
           <h1>{ind.h1}</h1>
           <p class="answer" id="answer">{ind.answer}</p>
-          <p class="meta">Reference period <strong>{ind.latestLabel}</strong>{ind.preliminary ? ' (preliminary)' : ''} · retrieved from the agency on <strong>{longDate(ind.asOf)}</strong>{ind.nextRelease && <> · next release <strong>{longDate(ind.nextRelease.date)}, {ind.nextRelease.timeET} ET</strong></>}</p>
+          <p class="meta">Reference period <strong>{ind.latestLabel}</strong>{ind.preliminary ? ' (preliminary)' : ''} · retrieved from the agency on <strong>{longDate(ind.asOf)}</strong>{ind.nextRelease && <> · next release <strong>{longDate(ind.nextRelease.date)}, {ind.nextRelease.timeET} ET</strong> ({nextK!.label})</>}</p>
+          <p class="actions"><button type="button" class="watch" data-watch={ind.slug} aria-pressed="false">Watch</button>{rp && <><a href={rp.href}>{rp.label}</a><a href={rp.ics}>Add dates to calendar (.ics)</a></>}<a href="/">Release board</a></p>
         </div>
         <div class="print" aria-label="Latest print">
           <p class="print-label">Latest print · {ind.latestLabel}</p>
@@ -90,7 +96,7 @@ if (ind.slug === 'euro-area-inflation' || ind.slug === 'ecb-interest-rates') ld[
       <section>
         <div class="sec"><span class="sec-n">IV.</span><h2>How and when it is published</h2></div>
         {ind.measurement.map((p) => <p>{p}</p>)}
-        {ind.nextRelease ? <p><strong>Next scheduled release:</strong> {longDate(ind.nextRelease.date)} at {ind.nextRelease.timeET} ET (<a href="/calendar/">release calendar</a>).</p> : <p>See the <a href="/calendar/">release calendar</a> and the agency links below for upcoming publication dates.</p>}
+        {ind.nextRelease ? <p><strong>Next scheduled release:</strong> {longDate(ind.nextRelease.date)} at {ind.nextRelease.timeET} ET, {nextK!.label} (<a href="/calendar/">release calendar</a>{rp && <>, <a href={rp.ics}>.ics</a></>}).</p> : <p>See the <a href="/calendar/">release calendar</a> and the agency links below for upcoming publication dates.</p>}
       </section>
     </div>
 
@@ -105,6 +111,8 @@ if (ind.slug === 'euro-area-inflation' || ind.slug === 'ecb-interest-rates') ld[
     <ul class="related">
       {ind.related.map((r) => { const o = bySlug(r); return <li><a href={`/indicators/${o.slug}/`}>{o.name}<span>{o.headline}{o.headlineUnit} · {o.latestLabel}</span></a></li>; })}
       {ind.guides.filter(gTitle).map((g) => <li><a href={`/guides/${g}/`}>{gTitle(g)}<span>Guide</span></a></li>)}
+      {moreGuides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}<span>Guide · {longDate(g.data.updated.toISOString())}</span></a></li>)}
+      <li><a href="/calendar/">Release calendar<span>Dates and times, ET and KST</span></a></li>
     </ul>
   </article>
 </Base>

@@ -129,5 +129,64 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
     </div>
     <p class="foot-small">© {new Date().getUTCFullYear()} {site.name} · {site.domain} · Built {longDate(new Date().toISOString())}</p>
   </footer>
+  <script is:inline>
+    (function () {
+      // Range buttons + hover/tap readout for history charts
+      document.querySelectorAll('.rc').forEach(function (rc) {
+        var read = rc.querySelector('.rc-read');
+        rc.querySelectorAll('.rc-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            rc.querySelectorAll('.rc-btn').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+            rc.querySelectorAll('.rc-pane').forEach(function (p) { p.hidden = p.getAttribute('data-r') !== b.getAttribute('data-r'); });
+            if (window.mrdTrack) window.mrdTrack('chart_range', { range: b.getAttribute('data-r'), chart: rc.getAttribute('data-rc') });
+          });
+        });
+        function show(t) {
+          if (!t || !t.classList || !t.classList.contains('c-hit')) return;
+          read.textContent = t.getAttribute('data-v');
+          var c = t.ownerSVGElement.querySelector('.c-cursor');
+          if (c) { c.setAttribute('cx', t.getAttribute('data-cx')); c.setAttribute('cy', t.getAttribute('data-cy')); }
+        }
+        rc.addEventListener('pointerover', function (e) { show(e.target); });
+        rc.addEventListener('pointerdown', function (e) { show(e.target); });
+      });
+      // Watch list (localStorage only)
+      var KEY = 'mrd-watch';
+      function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+      function set(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+      function paint() {
+        var w = get();
+        document.querySelectorAll('button.watch').forEach(function (b) {
+          var on = w.indexOf(b.getAttribute('data-watch')) >= 0;
+          b.setAttribute('aria-pressed', String(on));
+          if (!b.closest('.mine-list')) b.textContent = on ? '★ Watching' : '☆ Watch';
+        });
+        var box = document.getElementById('my-indicators');
+        if (box) {
+          var n = 0;
+          box.querySelectorAll('li[data-slug]').forEach(function (li) { var on = w.indexOf(li.getAttribute('data-slug')) >= 0; li.hidden = !on; if (on) n++; });
+          box.hidden = n === 0;
+        }
+      }
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button.watch') : null;
+        if (!b) return;
+        var s = b.getAttribute('data-watch'), w = get(), i = w.indexOf(s);
+        if (i >= 0) w.splice(i, 1); else w.push(s);
+        set(w); paint();
+        if (window.mrdTrack) window.mrdTrack(i >= 0 ? 'watch_remove' : 'watch_add', { indicator: s });
+      });
+      paint();
+      // Re-mark "today" on the release board with the visitor's current U.S. Eastern date
+      try {
+        var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        document.querySelectorAll('[data-day]').forEach(function (d) {
+          var day = d.getAttribute('data-day');
+          d.classList.toggle('is-today', day === p); d.classList.toggle('is-past', day < p);
+          var t = d.querySelector('.day-tag'); if (t) t.textContent = day === p ? 'Today' : '';
+        });
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

@@ -33,7 +33,9 @@ const recent = (obs: Obs[], n: number) => obs.slice(-n);
 function cpiLike(slug: string, nsa: string, sa: string, isCore: boolean): Indicator {
   const n = S(nsa), s = S(sa);
   const p = last(n).date;
-  const yoy = pctChange(n, p, 12)!;
+  const yoyRaw = pctChange(n, p, 12);
+  const yoyMissing = yoyRaw == null;
+  const yoy = yoyRaw as number;
   const yoyPrev = pctChange(n, shiftMonth(p, -1), 12);
   const mom = pctChange(s, last(s).date, 1);
   const ann3 = annualized(s, last(s).date, 3);
@@ -42,8 +44,10 @@ function cpiLike(slug: string, nsa: string, sa: string, isCore: boolean): Indica
   const r = range(ys, 60);
   const peak = range(ys);
   const above2 = streak(ys, (o: Obs) => o.value > 2);
+  const lastYoy = last(ys) as Obs; // latest month whose 12-month change is computable from the published index
   const name = isCore ? 'Core CPI (less food and energy)' : 'Consumer Price Index (CPI-U)';
   const insights = [
+    yoyMissing ? `${isCore ? 'Core' : 'Headline'} CPI has no 12-month change for ${monthName(p)}: the BLS index series has no ${monthName(shiftMonth(p, -12))} value${shiftMonth(p, -12) === '2025-10' ? ' (BLS did not collect October 2025 data)' : ''}. The latest computable 12-month rate is ${fmt(lastYoy.value)}% for ${monthName(lastYoy.date)}.` :
     `${isCore ? 'Core' : 'Headline'} CPI rose ${fmt(yoy)}% in the 12 months to ${monthName(p)}, ${yoyPrev == null ? '' : yoy > yoyPrev + 0.05 ? `up from ${fmt(yoyPrev)}% a month earlier` : yoy < yoyPrev - 0.05 ? `down from ${fmt(yoyPrev)}% a month earlier` : `about the same as the ${fmt(yoyPrev)}% recorded a month earlier`}.`,
     `On a seasonally adjusted basis prices moved ${signed(mom)}% in ${monthName(last(s).date)}; compounded, the last three months run at ${fmt(ann3)}% annualized and the last six at ${fmt(ann6)}%.`,
     `Over the past five years the 12-month rate ranged from ${fmt(r.min.value)}% (${shortMonth(r.min.date)}) to ${fmt(r.max.value)}% (${shortMonth(r.max.date)}); the highest reading in this ${ys.length}-month window was ${fmt(peak.max.value)}% in ${shortMonth(peak.max.date)}.`,
@@ -51,25 +55,30 @@ function cpiLike(slug: string, nsa: string, sa: string, isCore: boolean): Indica
   ];
   const rows = recent(n, 13).reverse().map((o) => {
     const so = s.find((x) => x.date === o.date);
-    return { period: shortMonth(o.date), cells: [fmt(o.value, 3), fmt(pctChange(n, o.date, 12)), so ? signed(pctChange(s, o.date, 1)) : '—'] };
+    return { period: shortMonth(o.date), cells: [fmt(o.value, 3), pctChange(n, o.date, 12) == null ? 'n/a' : fmt(pctChange(n, o.date, 12)), so ? signed(pctChange(s, o.date, 1)) : 'n/a'] };
   });
   return {
     slug, code: nsa, name,
     h1: isCore ? 'What is the latest core CPI inflation rate?' : 'What is the latest U.S. CPI inflation rate?',
     title: isCore ? 'Core CPI Inflation: Latest Print, History and Schedule' : 'U.S. CPI Inflation Rate: Latest Print, History, Schedule',
     agency: 'U.S. Bureau of Labor Statistics', releaseTitle: 'Consumer Price Index',
-    latestPeriod: p, latestLabel: monthName(p), headline: fmt(yoy), headlineUnit: '% y/y',
-    priorLabel: yoyPrev == null ? '—' : `${fmt(yoyPrev)}% in ${shortMonth(shiftMonth(p, -1))}`, changeLabel: `${signed(mom)}% m/m (SA)`,
-    answer: `${isCore ? 'Core CPI, which excludes food and energy,' : 'The U.S. Consumer Price Index for All Urban Consumers'} rose ${fmt(yoy)}% over the 12 months ending ${monthName(p)}, according to the Bureau of Labor Statistics. Seasonally adjusted, it changed ${signed(mom)}% from the prior month.`,
+    latestPeriod: p, latestLabel: monthName(p),
+    headline: yoyMissing ? signed(mom) : fmt(yoy), headlineUnit: yoyMissing ? '% m/m (SA)' : '% y/y',
+    priorLabel: yoyMissing ? `12-month ${fmt(lastYoy.value)}% in ${shortMonth(lastYoy.date)} (latest computable)` : yoyPrev == null ? 'prior 12-month rate not available' : `${fmt(yoyPrev)}% in ${shortMonth(shiftMonth(p, -1))}`,
+    changeLabel: yoyMissing ? `no 12-month change for ${shortMonth(p)}` : `${signed(mom)}% m/m (SA)`,
+    answer: yoyMissing
+      ? `${isCore ? 'Core CPI, which excludes food and energy,' : 'The U.S. Consumer Price Index for All Urban Consumers'} changed ${signed(mom)}% in ${monthName(p)} on a seasonally adjusted basis, according to the Bureau of Labor Statistics. No 12-month change can be computed for ${monthName(p)} because there is no ${monthName(shiftMonth(p, -12))} index; the latest computable 12-month rate is ${fmt(lastYoy.value)}% (${monthName(lastYoy.date)}).`
+      : `${isCore ? 'Core CPI, which excludes food and energy,' : 'The U.S. Consumer Price Index for All Urban Consumers'} rose ${fmt(yoy)}% over the 12 months ending ${monthName(p)}, according to the Bureau of Labor Statistics. Seasonally adjusted, it changed ${signed(mom)}% from the prior month.`,
     insights,
     stats: [
-      { label: '12-month change', value: `${fmt(yoy)}%`, note: monthName(p) },
-      { label: '1-month change (SA)', value: `${signed(mom)}%` },
+      ...(yoyMissing
+        ? [{ label: '1-month change (SA)', value: `${signed(mom)}%`, note: monthName(p) }, { label: `12-month change, ${shortMonth(lastYoy.date)}`, value: `${fmt(lastYoy.value)}%` }]
+        : [{ label: '12-month change', value: `${fmt(yoy)}%`, note: monthName(p) }, { label: '1-month change (SA)', value: `${signed(mom)}%` }]),
       { label: '3-month annualized (SA)', value: `${fmt(ann3)}%` },
       { label: '6-month annualized (SA)', value: `${fmt(ann6)}%` },
       { label: 'Index level (NSA)', value: fmt(last(n).value, 3), note: '1982–84 = 100' },
     ],
-    chart: { kind: 'line', points: ys.map((o: Obs) => ({ x: o.date, y: o.value })), unit: '%', decimals: 1, title: `${name}: 12-month percent change`, desc: `Monthly 12-month percent change in ${isCore ? 'core ' : ''}CPI-U, not seasonally adjusted, ${shortMonth(ys[0].date)} to ${shortMonth(p)}.`, ref: 2, refLabel: '2%' },
+    chart: { kind: 'line', points: ys.map((o: Obs) => ({ x: o.date, y: o.value })), unit: '%', decimals: 1, title: `${name}: 12-month percent change`, desc: `Monthly 12-month percent change in ${isCore ? 'core ' : ''}CPI-U, not seasonally adjusted, ${shortMonth(ys[0].date)} to ${shortMonth(lastYoy.date)}.`, ref: 2, refLabel: '2%' },
     table: { head: ['Month', 'Index (NSA)', '12-mo %', '1-mo % (SA)'], rows },
     definition: isCore ? [
       'Core CPI is the Consumer Price Index for All Urban Consumers excluding food and energy (BLS series CUUR0000SA0L1E, seasonally adjusted CUSR0000SA0L1E). Removing the two most volatile categories makes the underlying trend easier to see, though households still pay for food and energy.',
@@ -85,7 +94,7 @@ function cpiLike(slug: string, nsa: string, sa: string, isCore: boolean): Indica
     sources: [BLS_SRC('https://www.bls.gov/cpi/', 'BLS Consumer Price Index program'), BLS_SRC(`https://data.bls.gov/timeseries/${nsa}`, `BLS series ${nsa}`), BLS_SRC(`https://data.bls.gov/timeseries/${sa}`, `BLS series ${sa}`), BLS_SRC('https://www.bls.gov/schedule/news_release/cpi.htm', 'BLS CPI release schedule')],
     asOf: bls.asOf, dataAsOf: p, nextRelease: nextRelease('Consumer Price Index'),
     related: isCore ? ['cpi', 'average-hourly-earnings', 'euro-area-inflation'] : ['core-cpi', 'average-hourly-earnings', 'treasury-yield-curve'],
-    guides: isCore ? ['core-vs-headline-inflation', 'how-cpi-is-calculated'] : ['how-cpi-is-calculated', 'core-vs-headline-inflation', 'reading-a-cpi-release'],
+    guides: [...(yoyMissing ? ['cpi-12-month-change-missing-october-2026'] : []), ...(isCore ? ['core-vs-headline-inflation', 'how-cpi-is-calculated'] : ['how-cpi-is-calculated', 'core-vs-headline-inflation', 'reading-a-cpi-release'])],
     description: '', preliminary: false,
   };
 }
@@ -157,7 +166,7 @@ function payrolls(): Indicator {
       { label: '12-month average', value: `${signed(avg12, 0)}k` },
       { label: 'Total employment', value: `${fmt(last(e).value / 1000, 2)}m` },
     ],
-    chart: { kind: 'bar', points: ch.slice(-48).map((o) => ({ x: o.date, y: o.value })), unit: 'k', decimals: 0, title: 'Monthly change in U.S. nonfarm payrolls (thousands)', desc: `Monthly change in total nonfarm employment, seasonally adjusted, last 48 months to ${shortMonth(p)}.` },
+    chart: { kind: 'bar', points: ch.map((o) => ({ x: o.date, y: o.value })), unit: 'k', decimals: 0, title: 'Monthly change in U.S. nonfarm payrolls (thousands)', desc: `Monthly change in total nonfarm employment, seasonally adjusted, in thousands, to ${shortMonth(p)}.` },
     table: { head: ['Month', 'Level (k)', 'Change (k)'], rows },
     definition: [
       'Nonfarm payrolls count the number of paid jobs on the payrolls of U.S. businesses and government agencies, excluding farm workers, private household employees and the self-employed. The figure comes from the Current Employment Statistics (establishment) survey.',

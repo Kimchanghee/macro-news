@@ -5,6 +5,8 @@ import site from '../../site.config';
 import { getCollection, render } from 'astro:content';
 import { bySlug } from '../../lib/indicators';
 import { longDate } from '../../lib/calc.mjs';
+import { guideIndicators, releasePage } from '../../lib/links';
+import { kst } from '../../lib/releases';
 
 export async function getStaticPaths() {
   const all = (await getCollection('guides')).filter((g) => g.data.status === 'published');
@@ -22,6 +24,9 @@ const ld: any[] = [{
   mainEntityOfPage: `${site.url}${path}`, image: `${site.url}/og/guide-${g.id}.png`, citation: d.sources.map((s: any) => s.url), about: d.question,
 }];
 if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+const liveSlugs = guideIndicators(g.id, d.indicators);
+const rels = [...new Map(liveSlugs.map((x) => releasePage(x)).filter(Boolean).map((r: any) => [r.href, r])).values()] as any[];
+const nexts = [...new Map(liveSlugs.map((x) => bySlug(x)).filter((i) => i.nextRelease).map((i) => [i.nextRelease!.date + i.releaseTitle, i])).values()];
 const h2s = headings.filter((h: any) => h.depth === 2);
 ---
 <Base title={d.seoTitle ?? d.title} description={d.description} path={path} ogImage={`/og/guide-${g.id}.png`} jsonld={ld} crumbs={[{ name: 'Guides', path: '/guides/' }, { name: d.title, path }]}>
@@ -49,7 +54,14 @@ const h2s = headings.filter((h: any) => h.depth === 2);
       </article>
       <aside aria-label="On this page and related">
         {h2s.length > 2 && (<><h2>On this page</h2><ul>{h2s.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></>)}
-        {d.indicators.length > 0 && (<><h2>Live data</h2><ul>{d.indicators.map((s: string) => { const i = bySlug(s); return <li><a href={`/indicators/${s}/`}>{i.name}</a>: {i.headline}{i.headlineUnit} ({i.latestLabel})</li>; })}</ul></>)}
+        {liveSlugs.length > 0 && (<><h2>Live data</h2><ul>{liveSlugs.map((s: string) => { const i = bySlug(s); return <li><a href={`/indicators/${s}/`}>{i.name}</a>: {i.headline}{i.headlineUnit} ({i.latestLabel})</li>; })}</ul></>)}
+        <h2>Next releases</h2>
+        <ul>
+          {nexts.map((i) => <li>{i.releaseTitle}: {longDate(i.nextRelease!.date)}, {i.nextRelease!.timeET} ET ({kst(i.nextRelease!.date, i.nextRelease!.timeET).label})</li>)}
+          {rels.map((r) => <li><a href={r.href}>{r.label}</a> · <a href={r.ics}>.ics</a></li>)}
+          <li><a href="/calendar/">Full release calendar</a></li>
+          <li><a href="/">Today’s release board</a></li>
+        </ul>
         <h2>Related guides</h2>
         <ul>{rel.map((r: any) => <li><a href={`/guides/${r.id}/`}>{r.data.title}</a></li>)}<li><a href="/guides/">All guides</a></li></ul>
         <AdSlot pos="side" />
