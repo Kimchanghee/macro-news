@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import site from '../site.config';
-import AdSlot from '../components/AdSlot.astro';
 import { longDate } from '../lib/calc.mjs';
 
 interface Crumb { name: string; path: string }
@@ -62,7 +61,6 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   <meta name="theme-color" content="#f4f0e6" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title={`${site.name} guides`} href="/feed.xml" />
-  <meta name="google-adsense-account" content={site.adsenseClient} />
   {site.gscVerification && <meta name="google-site-verification" content={site.gscVerification} />}
   {site.naverVerification && <meta name="naver-site-verification" content={site.naverVerification} />}
   {all.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
@@ -78,7 +76,6 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
       gtag('js', new Date()); gtag('config', ga4);
     }
   </script>
-  <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} crossorigin="anonymous"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -108,7 +105,6 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   )}
   <main id="main" tabindex="-1">
     <slot />
-    <AdSlot />
   </main>
   <footer class="foot">
     <div class="foot-in">
