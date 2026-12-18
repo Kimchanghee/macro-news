@@ -111,10 +111,11 @@ function parseCsv(text) {
   const head = lines[0].split(',').map((h) => h.replace(/"/g, '').trim());
   return lines.slice(1).map((l) => { const c = l.split(','); const o = {}; head.forEach((h, i) => (o[h] = c[i])); return o; });
 }
-async function treasury() {
-  // treasury.gov's direct CSV/XML download endpoints now answer 404 for anonymous requests, so the
-  // same official par-yield series is read from FRED (DGS*), which republishes the Treasury data.
-  // Two-month and four-month tenors have no FRED equivalent and stay null rather than being estimated.
+const TREASURY_SOURCE_FRED = 'U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (republished by FRED as DGS series)';
+const TREASURY_SOURCE_GOV = 'U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates';
+const TREASURY_GOV_URL = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve';
+// FRED (DGS*). Two-month and four-month tenors have no FRED equivalent and stay null rather than being estimated.
+async function treasuryFromFred() {
   const FRED = { '1 Mo': 'DGS1MO', '3 Mo': 'DGS3MO', '6 Mo': 'DGS6MO', '1 Yr': 'DGS1', '2 Yr': 'DGS2', '3 Yr': 'DGS3', '5 Yr': 'DGS5', '7 Yr': 'DGS7', '10 Yr': 'DGS10', '20 Yr': 'DGS20', '30 Yr': 'DGS30' };
   const byDate = new Map();
   for (const [tenor, series] of Object.entries(FRED)) {
@@ -130,14 +131,41 @@ async function treasury() {
     }
     await new Promise((r) => setTimeout(r, 200));
   }
-  const daily = [...byDate.values()]
-    .filter((r) => Object.keys(r).length >= 6)
-    .map((r) => { const o = { date: r.date }; for (const t of TENORS) o[t] = r[t] ?? null; return o; })
-    .sort((a, b) => a.date.localeCompare(b.date));
+  return [...byDate.values()].filter((r) => Object.keys(r).length >= 6).map((r) => { const o = { date: r.date }; for (const t of TENORS) o[t] = r[t] ?? null; return o; });
+}
+// Official treasury.gov CSV fallback (used when FRED answers 403/5xx, e.g. 2026-12-19).
+// Unlike FRED it also publishes the 2 Mo and 4 Mo tenors.
+async function treasuryFromGov() {
+  const year = new Date().getUTCFullYear();
+  const byDate = new Map();
+  for (let y = year - 10; y <= year; y++) {
+    const url = `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${y}/all?type=daily_treasury_yield_curve&field_tdr_date_value=${y}&page&_format=csv`;
+    const rows = parseCsv(await (await get(url)).text());
+    for (const row of rows) {
+      const [mm, dd, yyyy] = (row.Date || '').split('/');
+      if (!mm || !dd || !yyyy) continue;
+      const o = { date: `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}` };
+      let n = 0;
+      for (const t of TENORS) { const raw = row[t]; const v = raw === undefined || raw === '' ? NaN : Number(raw); o[t] = Number.isFinite(v) ? v : null; if (o[t] !== null) n++; }
+      if (n >= 6) byDate.set(o.date, o);
+    }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  return [...byDate.values()];
+}
+async function treasury() {
+  let daily; let source; let sourceUrl;
+  try {
+    daily = await treasuryFromFred(); source = TREASURY_SOURCE_FRED; sourceUrl = 'https://fred.stlouisfed.org/categories/115';
+  } catch (err) {
+    console.error(`treasury: FRED failed (${err.message}) — falling back to home.treasury.gov CSV`);
+    daily = await treasuryFromGov(); source = TREASURY_SOURCE_GOV; sourceUrl = TREASURY_GOV_URL;
+  }
+  daily.sort((a, b) => a.date.localeCompare(b.date));
   if (daily.length < 1000) throw new Error('Treasury: too few rows');
   const monthEnd = [];
   for (let i = 0; i < daily.length; i++) if (i === daily.length - 1 || daily[i + 1].date.slice(0, 7) !== daily[i].date.slice(0, 7)) monthEnd.push(daily[i]);
-  return { asOf: nowIso(), source: 'U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (republished by FRED as DGS series)', sourceUrl: 'https://fred.stlouisfed.org/categories/115', tenors: TENORS, latest: daily[daily.length - 1], recentDaily: daily.slice(-400), monthEnd };
+  return { asOf: nowIso(), source, sourceUrl, tenors: TENORS, latest: daily[daily.length - 1], recentDaily: daily.slice(-400), monthEnd };
 }
 
 // ---------- ECB Data Portal ----------
