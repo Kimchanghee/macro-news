@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-27T22:19:31.503Z",
+ "asOf": "2026-12-28T22:26:11.227Z",
  "source": "BLS Economic News Release Schedule (iCalendar); Federal Reserve FOMC meeting calendar",
  "sourceUrl": "https://www.bls.gov/schedule/news_release/",
  "sources": [
@@ -16,1039 +16,10 @@
  "events": [
   {
    "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-01-03",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
    "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-01-07",
+   "date": "2026-01-07",
    "timeET": "10:00",
    "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-01-10",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-01-14",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-01-15",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-01-15",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-01-16",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-01-17",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Usual Weekly Earnings of Wage and Salary Workers",
-   "date": "2025-01-22",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Union Membership (Annual)",
-   "date": "2025-01-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-01-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Quarterly Data Series on Business Employment Dynamics",
-   "date": "2025-01-29",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Cost Index",
-   "date": "2025-01-31",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-02-04",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-02-05",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs",
-   "date": "2025-02-06",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-02-07",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-02-12",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-02-12",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-02-13",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-02-14",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "County Employment and Wages",
-   "date": "2025-02-19",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-02-19",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Major Work Stoppages (Annual)",
-   "date": "2025-02-20",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "People with a Disability: Labor Force Characteristics",
-   "date": "2025-02-25",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "County Employment and Wages Full Data Update",
-   "date": "2025-03-05",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Unemployment (Annual)",
-   "date": "2025-03-05",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs",
-   "date": "2025-03-06",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-03-07",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-03-11",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-03-12",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-03-12",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-03-13",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employer Costs for Employee Compensation",
-   "date": "2025-03-14",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-03-17",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-03-18",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation of Veterans",
-   "date": "2025-03-20",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-03-20",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Total Factor Productivity",
-   "date": "2025-03-21",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-03-21",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-03-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-04-01",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Occupational Employment and Wages",
-   "date": "2025-04-02",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-04-04",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-04-09",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-04-10",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-04-10",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-04-11",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-04-15",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Usual Weekly Earnings of Wage and Salary Workers",
-   "date": "2025-04-16",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-04-16",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-04-18",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "College Enrollment and Work Activity of High School Graduates",
-   "date": "2025-04-22",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Characteristics of Families",
-   "date": "2025-04-23",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs by Industry: Manufacturing and Mining Industries",
-   "date": "2025-04-24",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-04-29",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-04-29",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Cost Index",
-   "date": "2025-04-30",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-05-02",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Quarterly Data Series on Business Employment Dynamics",
-   "date": "2025-05-07",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs",
-   "date": "2025-05-08",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-05-13",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-05-13",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-05-15",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-05-16",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Labor Force Characteristics of Foreign-born Workers",
-   "date": "2025-05-20",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-05-20",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-05-21",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-05-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs by Industry: Wholesale Trade and Retail Trade",
-   "date": "2025-05-29",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity by State",
-   "date": "2025-05-29",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-06-03",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "County Employment and Wages",
-   "date": "2025-06-04",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs",
-   "date": "2025-06-05",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-06-06",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-06-11",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-06-11",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-06-12",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employer Costs for Employee Compensation",
-   "date": "2025-06-13",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-06-17",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-06-18",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-06-24",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs by Industry: Selected Service-Providing Industries",
-   "date": "2025-06-26",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "American Time Use Survey",
-   "date": "2025-06-26",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-07-01",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-07-02",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-07-03",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-07-15",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-07-15",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-07-16",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-07-17",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-07-18",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Usual Weekly Earnings of Wage and Salary Workers",
-   "date": "2025-07-22",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-07-23",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-07-29",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Quarterly Data Series on Business Employment Dynamics",
-   "date": "2025-07-30",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-07-30",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Cost Index",
-   "date": "2025-07-31",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-08-01",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs",
-   "date": "2025-08-07",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-08-12",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-08-12",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-08-13",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-08-14",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-08-15",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-08-19",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Summer Youth Labor Force",
-   "date": "2025-08-21",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Number of Jobs, Labor Market Experience, Marital Status, and Health for those Born 1957-1964",
-   "date": "2025-08-26",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-08-27",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Total Factor Productivity for Detailed Industries",
-   "date": "2025-08-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Projections and Occupational Outlook Handbook",
-   "date": "2025-08-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-09-03",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Productivity and Costs",
-   "date": "2025-09-04",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-09-05",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Current Employment Statistics Preliminary Benchmark (National)",
-   "date": "2025-09-09",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "County Employment and Wages",
-   "date": "2025-09-09",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Current Employment Statistics Preliminary Benchmark (State and Area)",
-   "date": "2025-09-09",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-09-10",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-09-11",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-09-11",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employer Costs for Employee Compensation",
-   "date": "2025-09-12",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-09-16",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-09-17",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-09-19",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Unpaid Eldercare in the United States",
-   "date": "2025-09-25",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employee Benefits in the United States",
-   "date": "2025-09-25",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "People with Health Conditions or Difficulties that Limit Work",
-   "date": "2025-09-30",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-09-30",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-10-01",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-10-24",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-11-20",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-11-21",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Producer Price Index",
-   "date": "2025-11-25",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-12-02",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "U.S. Import and Export Price Indexes",
-   "date": "2025-12-03",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Usual Weekly Earnings of Wage and Salary Workers",
-   "date": "2025-12-04",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2025-12-09",
-   "timeET": "10:00",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Cost Index",
-   "date": "2025-12-10",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "State Employment and Unemployment (Monthly)",
-   "date": "2025-12-11",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Employment Situation",
-   "date": "2025-12-16",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
-   "date": "2025-12-17",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Quarterly Data Series on Business Employment Dynamics",
-   "date": "2025-12-17",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2025-12-18",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Price Index",
-   "date": "2025-12-18",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Consumer Expenditures",
-   "date": "2025-12-19",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Total Factor Productivity for Major Industries",
-   "date": "2025-12-19",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "County Employment and Wages",
-   "date": "2025-12-19",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "State Job Openings and Labor Turnover",
-   "date": "2025-12-30",
-   "timeET": "10:00",
-   "major": false
   },
   {
    "agency": "BLS",
@@ -1056,13 +27,6 @@
    "date": "2026-01-07",
    "timeET": "10:00",
    "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Job Openings and Labor Turnover Survey",
-   "date": "2026-01-07",
-   "timeET": "10:00",
-   "major": true
   },
   {
    "agency": "BLS",
@@ -1108,13 +72,6 @@
   },
   {
    "agency": "BLS",
-   "title": "Occupational Requirements in the United States",
-   "date": "2026-01-16",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
    "title": "Metropolitan Area Employment and Unemployment (Monthly)",
    "date": "2026-01-16",
    "timeET": "10:00",
@@ -1122,14 +79,21 @@
   },
   {
    "agency": "BLS",
-   "title": "Work Experience of the Population (Annual)",
-   "date": "2026-01-22",
+   "title": "Occupational Requirements in the United States",
+   "date": "2026-01-16",
    "timeET": "10:00",
    "major": false
   },
   {
    "agency": "BLS",
    "title": "Employer-Reported Workplace Injuries and Illnesses (Annual)",
+   "date": "2026-01-22",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Work Experience of the Population (Annual)",
    "date": "2026-01-22",
    "timeET": "10:00",
    "major": false
@@ -1208,6 +172,13 @@
   },
   {
    "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2026-02-11",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
    "title": "Employment Situation",
    "date": "2026-02-11",
    "timeET": "08:30",
@@ -1216,13 +187,6 @@
   {
    "agency": "BLS",
    "title": "Consumer Price Index",
-   "date": "2026-02-13",
-   "timeET": "08:30",
-   "major": true
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
    "date": "2026-02-13",
    "timeET": "08:30",
    "major": true
@@ -1306,17 +270,17 @@
   },
   {
    "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2026-03-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
    "title": "County Employment and Wages",
    "date": "2026-03-10",
    "timeET": "10:00",
    "major": false
-  },
-  {
-   "agency": "BLS",
-   "title": "Real Earnings",
-   "date": "2026-03-11",
-   "timeET": "08:30",
-   "major": true
   },
   {
    "agency": "BLS",
@@ -1399,14 +363,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Real Earnings",
+   "title": "Consumer Price Index",
    "date": "2026-04-10",
    "timeET": "08:30",
    "major": true
   },
   {
    "agency": "BLS",
-   "title": "Consumer Price Index",
+   "title": "Real Earnings",
    "date": "2026-04-10",
    "timeET": "08:30",
    "major": true
@@ -1462,14 +426,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Quarterly Data Series on Business Employment Dynamics",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
    "date": "2026-04-29",
    "timeET": "10:00",
    "major": false
   },
   {
    "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "title": "Quarterly Data Series on Business Employment Dynamics",
    "date": "2026-04-29",
    "timeET": "10:00",
    "major": false
@@ -1527,14 +491,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Consumer Price Index",
+   "title": "Real Earnings",
    "date": "2026-05-12",
    "timeET": "08:30",
    "major": true
   },
   {
    "agency": "BLS",
-   "title": "Real Earnings",
+   "title": "Consumer Price Index",
    "date": "2026-05-12",
    "timeET": "08:30",
    "major": true
@@ -1583,13 +547,6 @@
   },
   {
    "agency": "BLS",
-   "title": "Productivity by State",
-   "date": "2026-05-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
    "title": "Productivity and Costs by Industry: Wholesale Trade and Retail Trade",
    "date": "2026-05-28",
    "timeET": "10:00",
@@ -1597,8 +554,8 @@
   },
   {
    "agency": "BLS",
-   "title": "County Employment and Wages",
-   "date": "2026-06-02",
+   "title": "Productivity by State",
+   "date": "2026-05-28",
    "timeET": "10:00",
    "major": false
   },
@@ -1608,6 +565,13 @@
    "date": "2026-06-02",
    "timeET": "10:00",
    "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "County Employment and Wages",
+   "date": "2026-06-02",
+   "timeET": "10:00",
+   "major": false
   },
   {
    "agency": "BLS",
@@ -1683,14 +647,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Productivity and Costs by Industry: Manufacturing and Mining Industries",
+   "title": "Total Factor Productivity for Detailed Industries",
    "date": "2026-06-24",
    "timeET": "10:00",
    "major": false
   },
   {
    "agency": "BLS",
-   "title": "Total Factor Productivity for Detailed Industries",
+   "title": "Productivity and Costs by Industry: Manufacturing and Mining Industries",
    "date": "2026-06-24",
    "timeET": "10:00",
    "major": false
@@ -1725,14 +689,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Real Earnings",
+   "title": "Consumer Price Index",
    "date": "2026-07-14",
    "timeET": "08:30",
    "major": true
   },
   {
    "agency": "BLS",
-   "title": "Consumer Price Index",
+   "title": "Real Earnings",
    "date": "2026-07-14",
    "timeET": "08:30",
    "major": true
@@ -1825,14 +789,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Consumer Price Index",
+   "title": "Real Earnings",
    "date": "2026-08-12",
    "timeET": "08:30",
    "major": true
   },
   {
    "agency": "BLS",
-   "title": "Real Earnings",
+   "title": "Consumer Price Index",
    "date": "2026-08-12",
    "timeET": "08:30",
    "major": true
@@ -1874,6 +838,13 @@
   },
   {
    "agency": "BLS",
+   "title": "Productivity and Costs by Industry: Selected Service-Providing Industries",
+   "date": "2026-08-26",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
    "title": "Worker Displacement",
    "date": "2026-08-27",
    "timeET": "10:00",
@@ -1888,13 +859,6 @@
   },
   {
    "agency": "BLS",
-   "title": "County Employment and Wages",
-   "date": "2026-08-28",
-   "timeET": "10:00",
-   "major": false
-  },
-  {
-   "agency": "BLS",
    "title": "Current Employment Statistics Preliminary Benchmark (State and Area)",
    "date": "2026-08-28",
    "timeET": "10:00",
@@ -1903,6 +867,13 @@
   {
    "agency": "BLS",
    "title": "Current Employment Statistics Preliminary Benchmark (National)",
+   "date": "2026-08-28",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "County Employment and Wages",
    "date": "2026-08-28",
    "timeET": "10:00",
    "major": false
@@ -1951,14 +922,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Real Earnings",
+   "title": "Consumer Price Index",
    "date": "2026-09-11",
    "timeET": "08:30",
    "major": true
   },
   {
    "agency": "BLS",
-   "title": "Consumer Price Index",
+   "title": "Real Earnings",
    "date": "2026-09-11",
    "timeET": "08:30",
    "major": true
@@ -2030,14 +1001,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Real Earnings",
+   "title": "Consumer Price Index",
    "date": "2026-10-14",
    "timeET": "08:30",
    "major": true
   },
   {
    "agency": "BLS",
-   "title": "Consumer Price Index",
+   "title": "Real Earnings",
    "date": "2026-10-14",
    "timeET": "08:30",
    "major": true
@@ -2072,14 +1043,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Quarterly Data Series on Business Employment Dynamics",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
    "date": "2026-10-28",
    "timeET": "10:00",
    "major": false
   },
   {
    "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "title": "Quarterly Data Series on Business Employment Dynamics",
    "date": "2026-10-28",
    "timeET": "10:00",
    "major": false
@@ -2165,6 +1136,13 @@
   },
   {
    "agency": "BLS",
+   "title": "Total Factor Productivity for Major Industries",
+   "date": "2026-11-20",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
    "title": "State Employment and Unemployment (Monthly)",
    "date": "2026-11-20",
    "timeET": "10:00",
@@ -2179,14 +1157,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "title": "County Employment and Wages",
    "date": "2026-12-02",
    "timeET": "10:00",
    "major": false
   },
   {
    "agency": "BLS",
-   "title": "County Employment and Wages",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
    "date": "2026-12-02",
    "timeET": "10:00",
    "major": false
@@ -2216,14 +1194,14 @@
   },
   {
    "agency": "BLS",
-   "title": "Consumer Price Index",
+   "title": "Real Earnings",
    "date": "2026-12-10",
    "timeET": "08:30",
    "major": true
   },
   {
    "agency": "BLS",
-   "title": "Real Earnings",
+   "title": "Consumer Price Index",
    "date": "2026-12-10",
    "timeET": "08:30",
    "major": true
@@ -2237,7 +1215,7 @@
   },
   {
    "agency": "BLS",
-   "title": "Census of Fatal Occupational Injuries",
+   "title": "College Enrollment and Work Activity of High School Graduates",
    "date": "2026-12-16",
    "timeET": "10:00",
    "major": false
@@ -2278,6 +1256,76 @@
    "major": false
   },
   {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-01-05",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-01-08",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-01-13",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-01-13",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-01-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-01-15",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Usual Weekly Earnings of Wage and Salary Workers",
+   "date": "2027-01-20",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Occupational Requirements in the United States",
+   "date": "2027-01-22",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-01-26",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Quarterly Data Series on Business Employment Dynamics",
+   "date": "2027-01-27",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
    "major": true,
    "agency": "Federal Reserve",
    "title": "FOMC meeting",
@@ -2285,6 +1333,160 @@
    "date": "2027-01-27",
    "timeET": "14:00",
    "sep": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Cost Index",
+   "date": "2027-01-29",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-02-02",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Union Membership (Annual)",
+   "date": "2027-02-02",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-02-03",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-02-04",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-02-05",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-02-11",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-02-11",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-02-12",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-02-17",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Major Work Stoppages (Annual)",
+   "date": "2027-02-19",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "County Employment and Wages",
+   "date": "2027-03-03",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-03-04",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-03-05",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-03-09",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "People with a Disability: Labor Force Characteristics",
+   "date": "2027-03-09",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-03-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-03-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employer Costs for Employee Compensation",
+   "date": "2027-03-11",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-03-12",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-03-15",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-03-17",
+   "timeET": "08:30",
+   "major": true
   },
   {
    "major": true,
@@ -2296,6 +1498,125 @@
    "sep": true
   },
   {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-03-19",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-03-26",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-03-30",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-04-02",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation of Veterans",
+   "date": "2027-04-06",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-04-07",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Occupational Employment and Wages",
+   "date": "2027-04-08",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-04-13",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-04-13",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-04-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-04-16",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-04-20",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Usual Weekly Earnings of Wage and Salary Workers",
+   "date": "2027-04-20",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "College Enrollment and Work Activity of High School Graduates",
+   "date": "2027-04-22",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Characteristics of Families",
+   "date": "2027-04-27",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-04-28",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Quarterly Data Series on Business Employment Dynamics",
+   "date": "2027-04-28",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
    "major": true,
    "agency": "Federal Reserve",
    "title": "FOMC meeting",
@@ -2303,6 +1624,118 @@
    "date": "2027-04-28",
    "timeET": "14:00",
    "sep": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Cost Index",
+   "date": "2027-04-30",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-05-04",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-05-06",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-05-07",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-05-12",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-05-12",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-05-13",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-05-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Labor Force Characteristics of Foreign-born Workers",
+   "date": "2027-05-19",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-05-21",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "County Employment and Wages",
+   "date": "2027-05-27",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-06-02",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-06-02",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-06-03",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-06-04",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employer Costs for Employee Compensation",
+   "date": "2027-06-09",
+   "timeET": "10:00",
+   "major": false
   },
   {
    "major": true,
@@ -2314,6 +1747,125 @@
    "sep": true
   },
   {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-06-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-06-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-06-11",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-06-16",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-06-22",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "American Time Use Survey",
+   "date": "2027-06-24",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-06-29",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-06-30",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-07-02",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-07-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-07-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-07-15",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-07-16",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-07-20",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Usual Weekly Earnings of Wage and Salary Workers",
+   "date": "2027-07-21",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Quarterly Data Series on Business Employment Dynamics",
+   "date": "2027-07-28",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-07-28",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
    "major": true,
    "agency": "Federal Reserve",
    "title": "FOMC meeting",
@@ -2321,6 +1873,153 @@
    "date": "2027-07-28",
    "timeET": "14:00",
    "sep": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Cost Index",
+   "date": "2027-07-30",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-08-03",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-08-05",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-08-06",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-08-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-08-11",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-08-11",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-08-13",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Summer Youth Labor Force",
+   "date": "2027-08-19",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-08-20",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "County Employment and Wages",
+   "date": "2027-08-26",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Current Employment Statistics Preliminary Benchmark (State and Area)",
+   "date": "2027-08-26",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Current Employment Statistics Preliminary Benchmark (National)",
+   "date": "2027-08-26",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-08-31",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-09-01",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-09-02",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-09-03",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employer Costs for Employee Compensation",
+   "date": "2027-09-09",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-09-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-09-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-09-14",
+   "timeET": "08:30",
+   "major": true
   },
   {
    "major": true,
@@ -2332,6 +2031,104 @@
    "sep": true
   },
   {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-09-17",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-09-21",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Unpaid Eldercare in the United States",
+   "date": "2027-09-23",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Employee Benefits in the United States",
+   "date": "2027-09-24",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-09-29",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-10-05",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-10-08",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-10-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-10-14",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-10-15",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-10-19",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Usual Weekly Earnings of Wage and Salary Workers",
+   "date": "2027-10-20",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-10-22",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Quarterly Data Series on Business Employment Dynamics",
+   "date": "2027-10-27",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
    "major": true,
    "agency": "Federal Reserve",
    "title": "FOMC meeting",
@@ -2341,6 +2138,76 @@
    "sep": false
   },
   {
+   "agency": "BLS",
+   "title": "Employment Cost Index",
+   "date": "2027-10-29",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-11-02",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-11-03",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-11-04",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-11-05",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employer-Reported Workplace Injuries and Illnesses (Annual)",
+   "date": "2027-11-09",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-11-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-11-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-11-12",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-11-16",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
    "major": true,
    "agency": "Federal Reserve",
    "title": "FOMC meeting (with Summary of Economic Projections)",
@@ -2348,6 +2215,111 @@
    "date": "2027-11-17",
    "timeET": "14:00",
    "sep": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Occupational Requirements in the United States",
+   "date": "2027-11-19",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-11-19",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "date": "2027-12-01",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Job Openings and Labor Turnover Survey",
+   "date": "2027-12-01",
+   "timeET": "10:00",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Employment Situation",
+   "date": "2027-12-03",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Productivity and Costs",
+   "date": "2027-12-07",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "County Employment and Wages",
+   "date": "2027-12-08",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Employer Costs for Employee Compensation",
+   "date": "2027-12-09",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Real Earnings",
+   "date": "2027-12-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index",
+   "date": "2027-12-10",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Census of Fatal Occupational Injuries",
+   "date": "2027-12-14",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "Producer Price Index",
+   "date": "2027-12-15",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "U.S. Import and Export Price Indexes",
+   "date": "2027-12-16",
+   "timeET": "08:30",
+   "major": true
+  },
+  {
+   "agency": "BLS",
+   "title": "Work Experience of the Population (Annual)",
+   "date": "2027-12-17",
+   "timeET": "10:00",
+   "major": false
+  },
+  {
+   "agency": "BLS",
+   "title": "State Employment and Unemployment (Monthly)",
+   "date": "2027-12-17",
+   "timeET": "10:00",
+   "major": false
   }
  ]
 }
