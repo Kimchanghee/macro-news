@@ -1,71 +1,11 @@
 {
- "asOf": "2026-12-31T22:24:25.491Z",
+ "asOf": "2027-01-01T22:16:28.925Z",
  "source": "U.S. Bureau of Labor Statistics, Public Data API v1",
  "sourceUrl": "https://www.bls.gov/developers/",
  "series": {
   "CUUR0000SA0": {
    "title": "CPI-U all items, NSA (1982-84=100)",
    "observations": [
-    {
-     "date": "2017-01",
-     "value": 242.839,
-     "preliminary": false
-    },
-    {
-     "date": "2017-02",
-     "value": 243.603,
-     "preliminary": false
-    },
-    {
-     "date": "2017-03",
-     "value": 243.801,
-     "preliminary": false
-    },
-    {
-     "date": "2017-04",
-     "value": 244.524,
-     "preliminary": false
-    },
-    {
-     "date": "2017-05",
-     "value": 244.733,
-     "preliminary": false
-    },
-    {
-     "date": "2017-06",
-     "value": 244.955,
-     "preliminary": false
-    },
-    {
-     "date": "2017-07",
-     "value": 244.786,
-     "preliminary": false
-    },
-    {
-     "date": "2017-08",
-     "value": 245.519,
-     "preliminary": false
-    },
-    {
-     "date": "2017-09",
-     "value": 246.819,
-     "preliminary": false
-    },
-    {
-     "date": "2017-10",
-     "value": 246.663,
-     "preliminary": false
-    },
-    {
-     "date": "2017-11",
-     "value": 246.669,
-     "preliminary": false
-    },
-    {
-     "date": "2017-12",
-     "value": 246.524,
-     "preliminary": false
-    },
     {
      "date": "2018-01",
      "value": 247.867,
@@ -602,66 +542,6 @@
    "title": "CPI-U all items, SA (1982-84=100)",
    "observations": [
     {
-     "date": "2017-01",
-     "value": 243.618,
-     "preliminary": false
-    },
-    {
-     "date": "2017-02",
-     "value": 244.006,
-     "preliminary": false
-    },
-    {
-     "date": "2017-03",
-     "value": 243.892,
-     "preliminary": false
-    },
-    {
-     "date": "2017-04",
-     "value": 244.193,
-     "preliminary": false
-    },
-    {
-     "date": "2017-05",
-     "value": 244.004,
-     "preliminary": false
-    },
-    {
-     "date": "2017-06",
-     "value": 244.163,
-     "preliminary": false
-    },
-    {
-     "date": "2017-07",
-     "value": 244.243,
-     "preliminary": false
-    },
-    {
-     "date": "2017-08",
-     "value": 245.183,
-     "preliminary": false
-    },
-    {
-     "date": "2017-09",
-     "value": 246.435,
-     "preliminary": false
-    },
-    {
-     "date": "2017-10",
-     "value": 246.626,
-     "preliminary": false
-    },
-    {
-     "date": "2017-11",
-     "value": 247.284,
-     "preliminary": false
-    },
-    {
-     "date": "2017-12",
-     "value": 247.805,
-     "preliminary": false
-    },
-    {
      "date": "2018-01",
      "value": 248.859,
      "preliminary": false
@@ -1196,66 +1076,6 @@
   "CUUR0000SA0L1E": {
    "title": "CPI-U less food and energy, NSA",
    "observations": [
-    {
-     "date": "2017-01",
-     "value": 250.083,
-     "preliminary": false
-    },
-    {
-     "date": "2017-02",
-     "value": 251.143,
-     "preliminary": false
-    },
-    {
-     "date": "2017-03",
-     "value": 251.29,
-     "preliminary": false
-    },
-    {
-     "date": "2017-04",
-     "value": 251.642,
-     "preliminary": false
-    },
-    {
-     "date": "2017-05",
-     "value": 251.835,
-     "preliminary": false
-    },
-    {
-     "date": "2017-06",
-     "value": 252.014,
-     "preliminary": false
-    },
-    {
-     "date": "2017-07",
-     "value": 251.936,
-     "preliminary": false
-    },
-    {
-     "date": "2017-08",
-     "value": 252.46,
-     "preliminary": false
-    },
-    {
-     "date": "2017-09",
-     "value": 252.941,
-     "preliminary": false
-    },
-    {
-     "date": "2017-10",
-     "value": 253.638,
-     "preliminary": false
-    },
-    {
-     "date": "2017-11",
-     "value": 253.492,
-     "preliminary": false
-    },
-    {
-     "date": "2017-12",
-     "value": 253.558,
-     "preliminary": false
-    },
     {
      "date": "2018-01",
      "value": 254.638,
@@ -1792,66 +1612,6 @@
    "title": "CPI-U less food and energy, SA",
    "observations": [
     {
-     "date": "2017-01",
-     "value": 250.467,
-     "preliminary": false
-    },
-    {
-     "date": "2017-02",
-     "value": 250.998,
-     "preliminary": false
-    },
-    {
-     "date": "2017-03",
-     "value": 250.944,
-     "preliminary": false
-    },
-    {
-     "date": "2017-04",
-     "value": 251.227,
-     "preliminary": false
-    },
-    {
-     "date": "2017-05",
-     "value": 251.43,
-     "preliminary": false
-    },
-    {
-     "date": "2017-06",
-     "value": 251.746,
-     "preliminary": false
-    },
-    {
-     "date": "2017-07",
-     "value": 251.985,
-     "preliminary": false
-    },
-    {
-     "date": "2017-08",
-     "value": 252.535,
-     "preliminary": false
-    },
-    {
-     "date": "2017-09",
-     "value": 252.812,
-     "preliminary": false
-    },
-    {
-     "date": "2017-10",
-     "value": 253.526,
-     "preliminary": false
-    },
-    {
-     "date": "2017-11",
-     "value": 253.816,
-     "preliminary": false
-    },
-    {
-     "date": "2017-12",
-     "value": 254.344,
-     "preliminary": false
-    },
-    {
      "date": "2018-01",
      "value": 255.204,
      "preliminary": false
@@ -2387,66 +2147,6 @@
    "title": "Unemployment rate, SA (percent)",
    "observations": [
     {
-     "date": "2017-01",
-     "value": 4.7,
-     "preliminary": false
-    },
-    {
-     "date": "2017-02",
-     "value": 4.6,
-     "preliminary": false
-    },
-    {
-     "date": "2017-03",
-     "value": 4.4,
-     "preliminary": false
-    },
-    {
-     "date": "2017-04",
-     "value": 4.4,
-     "preliminary": false
-    },
-    {
-     "date": "2017-05",
-     "value": 4.4,
-     "preliminary": false
-    },
-    {
-     "date": "2017-06",
-     "value": 4.3,
-     "preliminary": false
-    },
-    {
-     "date": "2017-07",
-     "value": 4.3,
-     "preliminary": false
-    },
-    {
-     "date": "2017-08",
-     "value": 4.4,
-     "preliminary": false
-    },
-    {
-     "date": "2017-09",
-     "value": 4.3,
-     "preliminary": false
-    },
-    {
-     "date": "2017-10",
-     "value": 4.2,
-     "preliminary": false
-    },
-    {
-     "date": "2017-11",
-     "value": 4.2,
-     "preliminary": false
-    },
-    {
-     "date": "2017-12",
-     "value": 4.1,
-     "preliminary": false
-    },
-    {
      "date": "2018-01",
      "value": 4,
      "preliminary": false
@@ -2981,66 +2681,6 @@
   "CES0000000001": {
    "title": "All employees, total nonfarm, SA (thousands)",
    "observations": [
-    {
-     "date": "2017-01",
-     "value": 145628,
-     "preliminary": false
-    },
-    {
-     "date": "2017-02",
-     "value": 145846,
-     "preliminary": false
-    },
-    {
-     "date": "2017-03",
-     "value": 145970,
-     "preliminary": false
-    },
-    {
-     "date": "2017-04",
-     "value": 146175,
-     "preliminary": false
-    },
-    {
-     "date": "2017-05",
-     "value": 146380,
-     "preliminary": false
-    },
-    {
-     "date": "2017-06",
-     "value": 146583,
-     "preliminary": false
-    },
-    {
-     "date": "2017-07",
-     "value": 146772,
-     "preliminary": false
-    },
-    {
-     "date": "2017-08",
-     "value": 146919,
-     "preliminary": false
-    },
-    {
-     "date": "2017-09",
-     "value": 147008,
-     "preliminary": false
-    },
-    {
-     "date": "2017-10",
-     "value": 147149,
-     "preliminary": false
-    },
-    {
-     "date": "2017-11",
-     "value": 147372,
-     "preliminary": false
-    },
-    {
-     "date": "2017-12",
-     "value": 147523,
-     "preliminary": false
-    },
     {
      "date": "2018-01",
      "value": 147660,
@@ -3581,66 +3221,6 @@
   "CES0500000003": {
    "title": "Average hourly earnings, total private, SA (dollars)",
    "observations": [
-    {
-     "date": "2017-01",
-     "value": 26,
-     "preliminary": false
-    },
-    {
-     "date": "2017-02",
-     "value": 26.07,
-     "preliminary": false
-    },
-    {
-     "date": "2017-03",
-     "value": 26.11,
-     "preliminary": false
-    },
-    {
-     "date": "2017-04",
-     "value": 26.18,
-     "preliminary": false
-    },
-    {
-     "date": "2017-05",
-     "value": 26.21,
-     "preliminary": false
-    },
-    {
-     "date": "2017-06",
-     "value": 26.26,
-     "preliminary": false
-    },
-    {
-     "date": "2017-07",
-     "value": 26.35,
-     "preliminary": false
-    },
-    {
-     "date": "2017-08",
-     "value": 26.37,
-     "preliminary": false
-    },
-    {
-     "date": "2017-09",
-     "value": 26.49,
-     "preliminary": false
-    },
-    {
-     "date": "2017-10",
-     "value": 26.5,
-     "preliminary": false
-    },
-    {
-     "date": "2017-11",
-     "value": 26.54,
-     "preliminary": false
-    },
-    {
-     "date": "2017-12",
-     "value": 26.63,
-     "preliminary": false
-    },
     {
      "date": "2018-01",
      "value": 26.72,

@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-31T22:24:25.722Z",
+ "asOf": "2027-01-01T22:16:29.140Z",
  "source": "BLS Economic News Release Schedule (iCalendar); Federal Reserve FOMC meeting calendar",
  "sourceUrl": "https://www.bls.gov/schedule/news_release/",
  "sources": [
@@ -118,15 +118,6 @@
    "date": "2026-01-28",
    "timeET": "10:00",
    "major": false
-  },
-  {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting",
-   "label": "January 27-28",
-   "date": "2026-01-28",
-   "timeET": "14:00",
-   "sep": false
   },
   {
    "agency": "BLS",
@@ -304,15 +295,6 @@
    "major": true
   },
   {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting (with Summary of Economic Projections)",
-   "label": "March 17-18",
-   "date": "2026-03-18",
-   "timeET": "14:00",
-   "sep": true
-  },
-  {
    "agency": "BLS",
    "title": "Total Factor Productivity",
    "date": "2026-03-19",
@@ -437,15 +419,6 @@
    "date": "2026-04-29",
    "timeET": "10:00",
    "major": false
-  },
-  {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting",
-   "label": "April 28-29",
-   "date": "2026-04-29",
-   "timeET": "14:00",
-   "sep": false
   },
   {
    "agency": "BLS",
@@ -630,15 +603,6 @@
    "major": true
   },
   {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting (with Summary of Economic Projections)",
-   "label": "June 16-17",
-   "date": "2026-06-17",
-   "timeET": "14:00",
-   "sep": true
-  },
-  {
    "agency": "BLS",
    "title": "State Employment and Unemployment (Monthly)",
    "date": "2026-06-23",
@@ -749,15 +713,6 @@
    "date": "2026-07-29",
    "timeET": "10:00",
    "major": false
-  },
-  {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting",
-   "label": "July 28-29",
-   "date": "2026-07-29",
-   "timeET": "14:00",
-   "sep": false
   },
   {
    "agency": "BLS",
@@ -942,15 +897,6 @@
    "major": true
   },
   {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting (with Summary of Economic Projections)",
-   "label": "September 15-16",
-   "date": "2026-09-16",
-   "timeET": "14:00",
-   "sep": true
-  },
-  {
    "agency": "BLS",
    "title": "State Employment and Unemployment (Monthly)",
    "date": "2026-09-18",
@@ -1054,15 +1000,6 @@
    "date": "2026-10-28",
    "timeET": "10:00",
    "major": false
-  },
-  {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting",
-   "label": "October 27-28",
-   "date": "2026-10-28",
-   "timeET": "14:00",
-   "sep": false
   },
   {
    "agency": "BLS",
@@ -1182,15 +1119,6 @@
    "date": "2026-12-08",
    "timeET": "08:30",
    "major": true
-  },
-  {
-   "major": true,
-   "agency": "Federal Reserve",
-   "title": "FOMC meeting (with Summary of Economic Projections)",
-   "label": "December 8-9",
-   "date": "2026-12-09",
-   "timeET": "14:00",
-   "sep": true
   },
   {
    "agency": "BLS",
